@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Lecture | سمارت ليكتشر</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--ink:#e8eef4;--mute:#9fb0c0;--acc:#7cc4ff;--line:#26364a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:28px 0 12px}
+h1{margin:0;font-size:2rem;letter-spacing:.5px}
+.sub{color:var(--mute);margin:6px 0 0}
+.lang{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.lang button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 18px;font-size:1rem;cursor:pointer}
+.lang button.on{background:var(--acc);color:#06121c;border-color:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:14px 0}
+h2{color:var(--acc);font-size:1.15rem;margin:14px 0 4px}
+ol,ul{padding-inline-start:1.4em;margin:6px 0}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.row:last-child{border:0}.row span:first-child{color:var(--mute)}
+code,bdi.c{background:#0b121a;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:4px solid #f2b84b;background:#2a2314;border-radius:8px;padding:8px 14px;margin:14px 0;color:#f4d9a0}
+footer{text-align:center;color:var(--mute);margin-top:24px;font-size:.9rem}
+a{color:var(--acc)}
+[data-l]{display:none}
+body.ar [data-l=ar],body.en [data-l=en]{display:block}
+body.ar span[data-l=ar],body.en span[data-l=en],body.ar button[data-l=ar],body.en button[data-l=en]{display:inline}
+body.en{direction:ltr;text-align:left}
+</style>
+</head>
+<body class="ar">
+<div class="wrap">
+<header>
+<h1>Smart Lecture</h1>
+<p class="sub"><span data-l="ar">سمارت ليكتشر، نظام حضور ذكي للمحاضرات</span><span data-l="en">Smart Lecture, a smart attendance system for lectures</span></p>
+<div class="lang"><button id="bar" class="on" type="button">عربي</button><button id="ben" type="button">English</button></div>
+</header>
+
+<div data-l="ar">
+<section>
+<h2>عن الجهاز</h2>
+<p>جهاز حضور للمحاضرات بيمنع الغش بالتوقيع بدل زميل. كل طالب بيتحقق بكارت RFID وبصمة إصبع، والبصمة لازم تطابق صاحب الكارت.</p>
+</section>
+<section>
+<h2>إزاي بيشتغل</h2>
+<ol>
+<li>الدكتور أو المسؤول يفتح جلسة المحاضرة من قائمة الجهاز أو من بوت تيليجرام.</li>
+<li>الطالب يقرّب كارت الـ RFID من القارئ.</li>
+<li>الجهاز يطلب بصمة الإصبع، ولازم تطابق صاحب الكارت.</li>
+<li>لو الاتنين متطابقين يتسجل الحضور وتظهر رسالة على الشاشة.</li>
+<li>أي محاولة غش (كارت مش معروف، بصمة واحد تاني، أو مفيش بصمة) يتسجل إنذار ويتبعت على تيليجرام.</li>
+<li>في آخر المحاضرة تقفل الجلسة ويطلع تقرير PDF بالحضور ومحاولات الغش.</li>
+</ol>
+</section>
+<section>
+<h2>طريقة الاستخدام</h2>
+<p><b>للطالب:</b> قرّب الكارت من القارئ، وبعدها حط إصبعك على حساس البصمة لحد ما تظهر رسالة الحضور.</p>
+<p><b>للمسؤول:</b> الشاشة الصغيرة وأربع أزرار بيشغّلوا كل حاجة حتى من غير إنترنت.</p>
+<ul>
+<li><bdi class="c">UP / DOWN</bdi> التنقل بين عناصر القائمة.</li>
+<li><bdi class="c">OK</bdi> فتح القائمة واختيار العنصر.</li>
+<li><bdi class="c">BACK</bdi> رجوع أو إلغاء.</li>
+</ul>
+<p>القائمة فيها: فتح وقفل الجلسة، تشغيل وإطفاء الإضاءة والمروحة والحِمل الثالث، إضافة وحذف طالب، عرض قائمة الطلاب، إرسال تقرير PDF، وإطفاء كل الريليهات.</p>
+</section>
+<section>
+<h2>التحكم من تيليجرام</h2>
+<p>البوت بيرد على صاحب الحساب المحدد بس. اكتب <bdi class="c">/help</bdi> لعرض كل الأوامر.</p>
+<div class="row"><span>فتح جلسة</span><bdi class="c">/open</bdi></div>
+<div class="row"><span>قفل الجلسة والتقرير</span><bdi class="c">/close</bdi></div>
+<div class="row"><span>تقرير مؤقت</span><bdi class="c">/report</bdi></div>
+<div class="row"><span>تسجيل طالب</span><bdi class="c">/enroll</bdi></div>
+<div class="row"><span>الإضاءة والمروحة</span><bdi class="c">/light /fan /alloff</bdi></div>
+</section>
+<section>
+<h2>الفريق</h2>
+<div class="row"><span>الفريق</span><span>أثر (ATHAR)</span></div>
+<div class="row"><span>الجامعة</span><span>جامعة بني سويف</span></div>
+<div class="row"><span>الكلية</span><span>كلية التكنولوجيا والتعليم</span></div>
+<div class="row"><span>البرنامج</span><span>إلكترونيات صناعية وتحكم آلي</span></div>
+<div class="row"><span>للتواصل</span><a href="tel:+201098625097" dir="ltr">01098625097</a></div>
+</section>
+<div class="note">الجهاز نموذج أولي. الكود لسه ما اتجربش على الهاردوير، فممكن تتغير بعض التفاصيل بعد الاختبار.</div>
+</div>
+
+<div data-l="en">
+<section>
+<h2>About the device</h2>
+<p>A lecture attendance device that stops students from signing in for a classmate. Each student verifies with an RFID card and a fingerprint, and the fingerprint must match the card owner.</p>
+</section>
+<section>
+<h2>How it works</h2>
+<ol>
+<li>The instructor or operator opens a lecture session from the device menu or from the Telegram bot.</li>
+<li>The student taps their RFID card on the reader.</li>
+<li>The device asks for a fingerprint, which must match the card owner.</li>
+<li>If both match, attendance is recorded and a message shows on the screen.</li>
+<li>Any cheating attempt (unknown card, someone else's fingerprint, or no fingerprint) logs an alert and sends it to Telegram.</li>
+<li>At the end of the lecture the session is closed and a PDF report of attendance and cheating attempts is produced.</li>
+</ol>
+</section>
+<section>
+<h2>How to use it</h2>
+<p><b>Students:</b> tap your card on the reader, then place your finger on the fingerprint sensor until the attendance message appears.</p>
+<p><b>Operator:</b> the small screen and four buttons run everything, even without internet.</p>
+<ul>
+<li><bdi class="c">UP / DOWN</bdi> move through the menu.</li>
+<li><bdi class="c">OK</bdi> open the menu and select an item.</li>
+<li><bdi class="c">BACK</bdi> go back or cancel.</li>
+</ul>
+<p>The menu: open and close a session, switch the light, fan and third load on and off, add and delete students, list students, send the PDF report, and turn all relays off.</p>
+</section>
+<section>
+<h2>Telegram control</h2>
+<p>The bot answers only the authorised account. Send <bdi class="c">/help</bdi> to see every command.</p>
+<div class="row"><span>Open a session</span><bdi class="c">/open</bdi></div>
+<div class="row"><span>Close session and report</span><bdi class="c">/close</bdi></div>
+<div class="row"><span>Interim report</span><bdi class="c">/report</bdi></div>
+<div class="row"><span>Enroll a student</span><bdi class="c">/enroll</bdi></div>
+<div class="row"><span>Light and fan</span><bdi class="c">/light /fan /alloff</bdi></div>
+</section>
+<section>
+<h2>Team</h2>
+<div class="row"><span>Team</span><span>ATHAR</span></div>
+<div class="row"><span>University</span><span>Beni Suef University</span></div>
+<div class="row"><span>Faculty</span><span>Faculty of Technology and Education</span></div>
+<div class="row"><span>Program</span><span>Industrial Electronics and Automatic Control</span></div>
+<div class="row"><span>Contact</span><a href="tel:+201098625097" dir="ltr">01098625097</a></div>
+</section>
+<div class="note">This is a prototype. The code has not yet been tested on the hardware, so some details may change after testing.</div>
+</div>
+
+<footer>ATHAR · Beni Suef University</footer>
+</div>
+<script>
+(function(){
+var b=document.body,a=document.getElementById('bar'),e=document.getElementById('ben'),h=document.documentElement;
+function set(l){b.className=l;h.lang=l;h.dir=l=='ar'?'rtl':'ltr';a.className=l=='ar'?'on':'';e.className=l=='en'?'on':'';}
+a.onclick=function(){set('ar')};e.onclick=function(){set('en')};
+})();
+</script>
+</body>
+</html>
